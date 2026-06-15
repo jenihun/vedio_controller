@@ -110,6 +110,44 @@ def _parse(text: str) -> AIRecommendation:
 
 # ── Gemini API ───────────────────────────────────────────────────────────────
 
+def _extract_gemini_text(response) -> str:
+    """Gemini 응답에서 본문 텍스트를 안전하게 추출.
+
+    response.text 는 응답이 비어 있거나 차단되면 None 을 반환하므로,
+    차단 사유(안전 필터, MAX_TOKENS 등)를 구분해 알기 쉬운 한국어
+    오류로 변환한다.
+    """
+    # 1) 프롬프트 자체가 차단된 경우 (candidates 없음)
+    feedback = getattr(response, 'prompt_feedback', None)
+    block_reason = getattr(feedback, 'block_reason', None) if feedback else None
+    if block_reason:
+        raise ValueError(
+            'Gemini가 요청(자막 내용)을 안전 정책으로 차단했습니다.\n'
+            f'(차단 사유: {block_reason})\n'
+            '자막에 민감한 표현이 있는지 확인해 주세요.'
+        )
+
+    candidates = getattr(response, 'candidates', None) or []
+    if not candidates:
+        raise ValueError(
+            'Gemini가 빈 응답을 반환했습니다. 잠시 후 다시 시도해 주세요.'
+        )
+
+    # 2) 응답 후보는 있으나 본문이 비어 있는 경우 (차단/길이 초과 등)
+    text = getattr(response, 'text', None)
+    if not text:
+        finish_reason = getattr(candidates[0], 'finish_reason', None)
+        reason_msg = {
+            'SAFETY': 'Gemini가 응답을 안전 정책으로 차단했습니다. 자막 내용을 확인해 주세요.',
+            'RECITATION': 'Gemini가 저작권(인용) 정책으로 응답을 차단했습니다.',
+            'MAX_TOKENS': 'Gemini 응답이 길이 제한에 도달했습니다. 자막 분량을 줄여보세요.',
+        }.get(str(getattr(finish_reason, 'name', finish_reason)),
+              f'Gemini가 본문 없는 응답을 반환했습니다. (종료 사유: {finish_reason})')
+        raise ValueError(reason_msg)
+
+    return text
+
+
 def ask_gemini(api_key: str, subtitle_text: str) -> AIRecommendation:
     import time
     from google import genai
@@ -122,7 +160,10 @@ def ask_gemini(api_key: str, subtitle_text: str) -> AIRecommendation:
                 model='gemini-2.0-flash',
                 contents=_build_prompt(subtitle_text),
             )
-            return _parse(response.text)
+            return _parse(_extract_gemini_text(response))
+        except ValueError:
+            # _extract_gemini_text 가 만든 안내성 오류는 그대로 전달
+            raise
         except Exception as e:
             last_err = e
             msg = str(e)
@@ -134,6 +175,16 @@ def ask_gemini(api_key: str, subtitle_text: str) -> AIRecommendation:
                     'Gemini 무료 티어 요청 한도 초과입니다.\n'
                     '잠시 후 다시 시도하거나, 내일 다시 이용해 주세요.\n'
                     '(무료 플랜: 분당 15회 / 1일 1,500회 제한)'
+                ) from e
+            if '401' in msg or '403' in msg or 'API_KEY_INVALID' in msg or 'PERMISSION_DENIED' in msg:
+                raise ValueError(
+                    'Gemini API 키가 올바르지 않거나 권한이 없습니다.\n'
+                    'AI 설정에서 키를 다시 확인해 주세요.'
+                ) from e
+            if '404' in msg or 'NOT_FOUND' in msg:
+                raise ValueError(
+                    "Gemini 모델('gemini-2.0-flash')을 찾을 수 없습니다.\n"
+                    'API 키 종류·SDK 버전 또는 모델명 지원 여부를 확인해 주세요.'
                 ) from e
             raise
     raise last_err
