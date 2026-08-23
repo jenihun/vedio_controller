@@ -17,17 +17,23 @@ VERSION = '0.10.0'
 # GUI 앱은 로그인 셸 PATH를 상속받지 않으므로 Homebrew 경로를 직접 보강한다.
 # exec 로 PID를 유지해야 LaunchServices가 이 프로세스를 CutFlow.app으로
 # 인식한다 (Dock 에 "Python" 대신 "CutFlow" 표시).
+# arch -arm64 강제: open 으로 실행하면 유니버설 python3 가 x86_64(Rosetta)로
+# 기동될 수 있어 arm64 전용 PyQt6 로드가 실패한다 (터미널 실행과의 차이점).
+# 사전 체크는 PyQt6.QtWidgets 로 — 최상위 PyQt6 는 Qt 라이브러리를 로드하지
+# 않아 아키텍처 불일치를 잡지 못한다.
 _LAUNCHER_TEMPLATE = '''#!/bin/bash
 LOG="$HOME/Library/Logs/CutFlow.log"
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+PY="/usr/bin/python3"
+ARCH="/usr/bin/arch"
 
-if ! /usr/bin/python3 -c "import PyQt6" >>"$LOG" 2>&1; then
-    osascript -e 'display dialog "CutFlow 실행 실패: PyQt6를 찾을 수 없습니다.\\n\\n터미널에서 pip3 install -r requirements.txt 를 실행하세요.\\n로그: ~/Library/Logs/CutFlow.log" buttons {{"확인"}} with icon stop with title "CutFlow"'
+if ! "$ARCH" -arm64 "$PY" -c "import PyQt6.QtWidgets" >>"$LOG" 2>&1; then
+    osascript -e 'display dialog "CutFlow 실행 실패: PyQt6를 불러올 수 없습니다.\\n\\n터미널에서 pip3 install -r requirements.txt 를 실행하세요.\\n로그: ~/Library/Logs/CutFlow.log" buttons {{"확인"}} with icon stop with title "CutFlow"'
     exit 1
 fi
 
 echo "=== CutFlow 시작 $(date) ===" >>"$LOG"
-exec /usr/bin/python3 "{main_py}" >>"$LOG" 2>&1
+exec "$ARCH" -arm64 "$PY" "{main_py}" >>"$LOG" 2>&1
 '''
 
 

@@ -34,6 +34,8 @@ def test_build_creates_valid_bundle(tmp_path):
 
     text = launcher.read_text()
     assert 'exec' in text, 'exec 없으면 Dock에 Python으로 표시됨'
+    assert '-arm64' in text, 'arm64 강제 없으면 open 실행 시 Rosetta로 기동돼 PyQt6 로드 실패'
+    assert 'PyQt6.QtWidgets' in text, '최상위 PyQt6 임포트는 아키텍처 불일치를 못 잡음'
     assert '/opt/homebrew/bin' in text, 'PATH 보강 없으면 ffmpeg 호출 실패'
     assert str(REPO / 'main.py') in text, '레포 절대경로가 삽입돼야 함'
     assert 'osascript' in text, '실패 시 다이얼로그 필요'
