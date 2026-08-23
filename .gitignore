@@ -18,3 +18,4 @@ env/
 *.srt
 *.wav
 /tmp/
+.superpowers/
