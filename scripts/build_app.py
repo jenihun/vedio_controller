@@ -12,7 +12,7 @@ import shutil
 import stat
 from pathlib import Path
 
-VERSION = '0.9.0'
+VERSION = '0.10.0'
 
 # GUI 앱은 로그인 셸 PATH를 상속받지 않으므로 Homebrew 경로를 직접 보강한다.
 # exec 로 PID를 유지해야 LaunchServices가 이 프로세스를 CutFlow.app으로

@@ -728,7 +728,7 @@ class MainWindow(QMainWindow):
                 border: 1px solid {theme.AI_ACCENT}; border-radius: 8px;
                 font-size: 14px; font-weight: bold; padding: 0 8px;
             }}
-            QPushButton:hover {{ background: rgba(167, 139, 250, 0.15); }}
+            QPushButton:hover {{ background: {theme.AI_ACCENT_TINT}; }}
             QPushButton:disabled {{ background: transparent; color: {theme.TEXT_DIM};
                                    border-color: {theme.FIELD}; }}
         ''')

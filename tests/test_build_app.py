@@ -24,7 +24,7 @@ def test_build_creates_valid_bundle(tmp_path):
     assert plist['CFBundleName'] == 'CutFlow'
     assert plist['CFBundleExecutable'] == 'CutFlow'
     assert plist['CFBundlePackageType'] == 'APPL'
-    assert plist['CFBundleShortVersionString'] == '0.9.0'
+    assert plist['CFBundleShortVersionString'] == '0.10.0'
     assert plist['NSHighResolutionCapable'] is True
 
     # 런처 스크립트

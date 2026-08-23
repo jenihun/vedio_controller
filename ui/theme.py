@@ -38,6 +38,7 @@ SUCCESS_DIM = '#10B981'
 AI_ACCENT     = '#A78BFA'  # 자막 복사 등 보라 버튼
 AI_ACCENT_DIM = '#8B5CF6'
 AI_ACCENT_TEXT = '#FFFFFF'  # 보라 배경 위 텍스트
+AI_ACCENT_TINT = 'rgba(167, 139, 250, 0.15)'  # AI_ACCENT 의 옅은 배경
 
 # ── 전역 QSS ──────────────────────────────────────────────────────
 # 위젯 타입 셀렉터를 유지해야 macOS 네이티브 렌더링 버그(0.7.0 참고)를
