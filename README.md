@@ -71,6 +71,16 @@ python3 main.py
 2. **작업 시작 →** 을 누르면 컷 감지·자막 생성이 진행되며 타임라인에 실시간으로 채워집니다.
 3. **결과** 화면에서 이벤트명·프로젝트명을 입력하고 `FCPXML 내보내기` → Final Cut Pro로 바로 열어 편집을 이어갑니다.
 
+### 더블클릭 실행 (.app)
+
+```bash
+python3 scripts/build_app.py   # dist/CutFlow.app 생성 (최초 1회)
+open dist/CutFlow.app          # 또는 Applications 폴더로 복사 후 더블클릭
+```
+
+- 코드를 수정해도 재빌드 불필요 (런처가 항상 현재 소스를 실행)
+- 실행 로그: `~/Library/Logs/CutFlow.log`
+
 ---
 
 ## 🗂 프로젝트 구조

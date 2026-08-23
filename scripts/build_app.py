@@ -10,7 +10,6 @@ main.py를 실행하는 얇은 런처다. 의존성 번들링 없음 — 개인 
 import plistlib
 import shutil
 import stat
-import sys
 from pathlib import Path
 
 VERSION = '0.9.0'
