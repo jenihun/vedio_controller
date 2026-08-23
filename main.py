@@ -19,6 +19,11 @@ def main():
     palette.setColor(QPalette.ColorRole.Window,        QColor(theme.BG))
     palette.setColor(QPalette.ColorRole.Base,          QColor(theme.PANEL_DEEP))
     palette.setColor(QPalette.ColorRole.AlternateBase, QColor(theme.PANEL))
+    palette.setColor(QPalette.ColorRole.Button,          QColor(theme.FIELD))
+    palette.setColor(QPalette.ColorRole.Highlight,       QColor(theme.ACCENT))
+    palette.setColor(QPalette.ColorRole.HighlightedText, QColor(theme.ACCENT_TEXT))
+    palette.setColor(QPalette.ColorRole.PlaceholderText, QColor(theme.TEXT_DIM))
+    palette.setColor(QPalette.ColorRole.ToolTipBase,     QColor(theme.FIELD))
     app.setPalette(palette)
 
     app.setStyleSheet(theme.GLOBAL_QSS)

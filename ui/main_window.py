@@ -24,6 +24,7 @@ from core.ai_advisor import (
 )
 from ui.timeline_widget import TimelineWidget
 from ui.help_dialog import HelpDialog
+from ui import theme
 
 VIDEO_EXTENSIONS = {'.mp4', '.mov', '.m4v', '.mts', '.m2ts', '.mkv', '.avi', '.insv'}
 
@@ -241,21 +242,21 @@ class DropZone(QFrame):
 
         text = QLabel('영상 클립을 여기에 드래그하세요')
         text.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        text.setStyleSheet('color: #555; font-size: 14px; border: none;')
+        text.setStyleSheet(f'color: {theme.TEXT_SUB}; font-size: 14px; border: none;')
 
         or_lbl = QLabel('또는')
         or_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        or_lbl.setStyleSheet('color: #999; font-size: 11px; border: none;')
+        or_lbl.setStyleSheet(f'color: {theme.TEXT_DIM}; font-size: 11px; border: none;')
 
         btn = QPushButton('파일 선택')
         btn.setFixedWidth(88)
-        btn.setStyleSheet('''
-            QPushButton {
-                background: transparent; color: #0066cc;
-                border: 1px solid #0066cc; border-radius: 4px;
+        btn.setStyleSheet(f'''
+            QPushButton {{
+                background: transparent; color: {theme.ACCENT};
+                border: 1px solid {theme.ACCENT}; border-radius: 4px;
                 padding: 3px 8px; font-size: 12px;
-            }
-            QPushButton:hover { background: #e8f0fe; }
+            }}
+            QPushButton:hover {{ background: {theme.ACCENT_TINT}; }}
         ''')
         btn.clicked.connect(self._open_dialog)
 
@@ -265,10 +266,10 @@ class DropZone(QFrame):
         layout.addWidget(btn, alignment=Qt.AlignmentFlag.AlignHCenter)
 
     def _idle(self):
-        self.setStyleSheet('DropZone { border: 2px dashed #bbb; border-radius: 10px; background: #f8f8f8; }')
+        self.setStyleSheet(f'DropZone {{ border: 2px dashed {theme.BORDER}; border-radius: 10px; background: {theme.PANEL}; }}')
 
     def _hover(self):
-        self.setStyleSheet('DropZone { border: 2px dashed #0066cc; border-radius: 10px; background: #e8f0fe; }')
+        self.setStyleSheet(f'DropZone {{ border: 2px dashed {theme.ACCENT}; border-radius: 10px; background: {theme.ACCENT_TINT}; }}')
 
     def _open_dialog(self):
         paths, _ = QFileDialog.getOpenFileNames(
@@ -329,8 +330,8 @@ class MainWindow(QMainWindow):
         self.status_label = QLabel('')
         self.status_label.setWordWrap(True)
         self.status_label.setStyleSheet(
-            'color: #333333; font-size: 12px; padding: 7px 18px; '
-            'background: #f4f4f4; border-top: 1px solid #e2e2e2;'
+            f'color: {theme.TEXT_STRONG}; font-size: 12px; padding: 7px 18px; '
+            f'background: {theme.PANEL}; border-top: 1px solid {theme.BORDER};'
         )
         outer.addWidget(self.status_label)
 
@@ -351,15 +352,15 @@ class MainWindow(QMainWindow):
         for i, name in enumerate(['1. 설정', '2. 작업', '3. 결과']):
             lbl = QLabel(name)
             if i == active:
-                lbl.setStyleSheet('background:#0066cc; color:white; border-radius:11px; '
-                                  'padding:4px 12px; font-weight:bold; font-size:12px;')
+                lbl.setStyleSheet(f'background:{theme.ACCENT}; color:{theme.ACCENT_TEXT}; border-radius:11px; '
+                                  f'padding:4px 12px; font-weight:bold; font-size:12px;')
             else:
-                lbl.setStyleSheet('background:#e8e8e8; color:#999; border-radius:11px; '
-                                  'padding:4px 12px; font-size:12px;')
+                lbl.setStyleSheet(f'background:{theme.FIELD}; color:{theme.TEXT_DIM}; border-radius:11px; '
+                                  f'padding:4px 12px; font-size:12px;')
             h.addWidget(lbl)
             if i < 2:
                 arrow = QLabel('→')
-                arrow.setStyleSheet('color:#bbb; border:none;')
+                arrow.setStyleSheet(f'color:{theme.BORDER}; border:none;')
                 h.addWidget(arrow)
         h.addStretch()
 
@@ -367,9 +368,9 @@ class MainWindow(QMainWindow):
         help_btn.setToolTip('사용법 보기')
         help_btn.setFixedSize(28, 28)
         help_btn.setStyleSheet(
-            'QPushButton { background:#e8e8e8; color:#333; border:none; '
-            'border-radius:14px; font-size:13px; }'
-            'QPushButton:hover { background:#d8d8d8; }')
+            f'QPushButton {{ background:{theme.FIELD}; color:{theme.TEXT_STRONG}; border:none; '
+            f'border-radius:14px; font-size:13px; }}'
+            f'QPushButton:hover {{ background:{theme.BORDER}; }}')
         help_btn.clicked.connect(self._show_help)
         h.addWidget(help_btn)
         return bar
@@ -406,13 +407,13 @@ class MainWindow(QMainWindow):
         # Clip list
         self.file_list = QListWidget()
         self.file_list.setMinimumHeight(120)
-        self.file_list.setStyleSheet('''
-            QListWidget {
-                border: 1px solid #d0d0d0; border-radius: 6px;
-                background: white; color: #111111; font-size: 13px;
-            }
-            QListWidget::item { padding: 4px 6px; color: #111111; }
-            QListWidget::item:selected { background: #e8f0fe; color: #111111; }
+        self.file_list.setStyleSheet(f'''
+            QListWidget {{
+                border: 1px solid {theme.BORDER}; border-radius: 6px;
+                background: {theme.PANEL_DEEP}; color: {theme.TEXT}; font-size: 13px;
+            }}
+            QListWidget::item {{ padding: 4px 6px; color: {theme.TEXT}; }}
+            QListWidget::item:selected {{ background: {theme.ACCENT_TINT}; color: {theme.TEXT}; }}
         ''')
         root.addWidget(self.file_list)
 
@@ -451,13 +452,13 @@ class MainWindow(QMainWindow):
         self.auto_detect_btn.setFixedHeight(26)
         self.auto_detect_btn.setEnabled(False)
         self.auto_detect_btn.setToolTip('첫 번째 클립의 오디오를 분석해 최적 무음 기준을 자동 설정합니다')
-        self.auto_detect_btn.setStyleSheet('''
-            QPushButton {
-                background: #f0f4ff; color: #0055cc;
-                border: 1px solid #99bbee; border-radius: 5px; font-size: 11px;
-            }
-            QPushButton:hover { background: #dde8ff; }
-            QPushButton:disabled { background: #f0f0f0; color: #aaaaaa; border-color: #ddd; }
+        self.auto_detect_btn.setStyleSheet(f'''
+            QPushButton {{
+                background: {theme.ACCENT_TINT}; color: {theme.ACCENT};
+                border: 1px solid {theme.ACCENT_DIM}; border-radius: 5px; font-size: 11px;
+            }}
+            QPushButton:hover {{ background: {theme.ACCENT_TINT}; border-color: {theme.ACCENT_HOVER}; }}
+            QPushButton:disabled {{ background: {theme.FIELD}; color: {theme.TEXT_DIM}; border-color: {theme.BORDER}; }}
         ''')
         self.auto_detect_btn.clicked.connect(self._auto_detect_threshold)
         noise_row.addWidget(self.auto_detect_btn)
@@ -477,7 +478,7 @@ class MainWindow(QMainWindow):
         # Whisper
         whisper_row = QHBoxLayout()
         self.whisper_check = QCheckBox('Whisper AI 자막 자동 생성')
-        self.whisper_check.setStyleSheet('border: none; color: #111111;')
+        self.whisper_check.setStyleSheet(f'border: none; color: {theme.TEXT};')
         self.whisper_check.toggled.connect(self._toggle_whisper)
         whisper_row.addWidget(self.whisper_check)
         whisper_row.addStretch()
@@ -525,7 +526,7 @@ class MainWindow(QMainWindow):
         # 3행: FCPXML 자막 삽입 (Namsieon YT title 템플릿)
         wo_row3 = QHBoxLayout()
         self.embed_subs_check = QCheckBox('FCPXML에 자막 삽입 (Namsieon YT 템플릿)')
-        self.embed_subs_check.setStyleSheet('border: none; color: #111111;')
+        self.embed_subs_check.setStyleSheet(f'border: none; color: {theme.TEXT};')
         self.embed_subs_check.setToolTip(
             'FCPXML 내보낼 때 Whisper 자막을 FCP title 클립으로 삽입합니다.\n'
             'Namsieon YT 모션 템플릿이 FCP에 설치되어 있어야 합니다.'
@@ -541,7 +542,7 @@ class MainWindow(QMainWindow):
         # CPU 사용량
         cpu_row = QHBoxLayout()
         self.cpu_bg_check = QCheckBox('백그라운드 모드 (저소음)')
-        self.cpu_bg_check.setStyleSheet('border: none; color: #111111;')
+        self.cpu_bg_check.setStyleSheet(f'border: none; color: {theme.TEXT};')
         self.cpu_bg_check.setToolTip(
             '체크 시 CPU 우선순위를 낮춰 팬 소음 최소화\n'
             '분석 중 다른 작업을 할 때 유용 — 처리 속도는 약간 느려집니다'
@@ -554,7 +555,7 @@ class MainWindow(QMainWindow):
         root.addStretch()
 
         # 작업 시작
-        self.analyze_btn = self._action_btn('작업 시작  →', '#0066cc', '#0055aa')
+        self.analyze_btn = self._action_btn('작업 시작  →', theme.ACCENT, theme.ACCENT_DIM)
         self.analyze_btn.clicked.connect(self._start_analysis)
         root.addWidget(self.analyze_btn)
 
@@ -585,17 +586,17 @@ class MainWindow(QMainWindow):
         progress_row = QHBoxLayout()
         self.progress_bar = QProgressBar()
         self.progress_bar.setTextVisible(False)
-        self.progress_bar.setStyleSheet('''
-            QProgressBar {
+        self.progress_bar.setStyleSheet(f'''
+            QProgressBar {{
                 border: none; border-radius: 6px;
-                background: #e4e4e4;
+                background: {theme.FIELD};
                 min-height: 10px; max-height: 10px;
-            }
-            QProgressBar::chunk {
+            }}
+            QProgressBar::chunk {{
                 background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
-                    stop:0 #0055cc, stop:1 #0099ff);
+                    stop:0 {theme.ACCENT_DIM}, stop:1 {theme.ACCENT_HOVER});
                 border-radius: 6px;
-            }
+            }}
         ''')
         self.progress_bar.setVisible(False)
         self.pause_btn = QPushButton('일시정지')
@@ -605,13 +606,13 @@ class MainWindow(QMainWindow):
         self.cancel_btn = QPushButton('취소')
         self.cancel_btn.setFixedWidth(60)
         self.cancel_btn.setVisible(False)
-        self.cancel_btn.setStyleSheet('''
-            QPushButton {
-                background: #dc3545; color: white;
+        self.cancel_btn.setStyleSheet(f'''
+            QPushButton {{
+                background: transparent; color: {theme.DANGER};
+                border: 1px solid {theme.DANGER};
                 border-radius: 5px; font-size: 13px; font-weight: bold;
-                border: none;
-            }
-            QPushButton:hover { background: #c82333; }
+            }}
+            QPushButton:hover {{ color: {theme.DANGER_DIM}; border-color: {theme.DANGER_DIM}; }}
         ''')
         self.cancel_btn.clicked.connect(self._cancel_analysis)
         progress_row.addWidget(self.progress_bar)
@@ -635,22 +636,22 @@ class MainWindow(QMainWindow):
         self.work_sub_list = QListWidget()
         self.work_sub_list.setMinimumHeight(150)
         self.work_sub_list.setToolTip('자막을 클릭하면 타임라인에서 위치가 강조됩니다')
-        self.work_sub_list.setStyleSheet('''
-            QListWidget {
-                border: 1px solid #d0d0d0; border-radius: 6px;
-                background: white; color: #111111; font-size: 13px;
-            }
-            QListWidget::item { padding: 4px 8px; border-bottom: 1px solid #f0f0f0; }
-            QListWidget::item:selected { background: #fff3d6; color: #111111; }
+        self.work_sub_list.setStyleSheet(f'''
+            QListWidget {{
+                border: 1px solid {theme.BORDER}; border-radius: 6px;
+                background: {theme.PANEL_DEEP}; color: {theme.TEXT}; font-size: 13px;
+            }}
+            QListWidget::item {{ padding: 4px 8px; border-bottom: 1px solid {theme.PANEL}; }}
+            QListWidget::item:selected {{ background: {theme.ACCENT_TINT}; color: {theme.TEXT}; }}
         ''')
         self.work_sub_list.itemClicked.connect(self._on_sub_list_clicked)
         root.addWidget(self.work_sub_list, 1)
 
         # 화면 이동
         nav = QHBoxLayout()
-        self.back_to_settings_btn = self._action_btn('←  설정', '#6b7785', '#586471')
+        self.back_to_settings_btn = self._action_btn('←  설정', theme.TEXT_SUB, theme.TEXT_SUB)
         self.back_to_settings_btn.clicked.connect(lambda: self.stack.setCurrentIndex(0))
-        self.goto_results_btn = self._action_btn('결과 보기  →', '#28a745', '#218838')
+        self.goto_results_btn = self._action_btn('결과 보기  →', theme.SUCCESS, theme.SUCCESS_DIM)
         self.goto_results_btn.setEnabled(False)
         self.goto_results_btn.clicked.connect(lambda: self.stack.setCurrentIndex(2))
         nav.addWidget(self.back_to_settings_btn)
@@ -679,17 +680,17 @@ class MainWindow(QMainWindow):
         root.addWidget(self._bold_label('내보내기'))
 
         # 이벤트명 / 프로젝트명 (FCPXML 내 Final Cut 이벤트·프로젝트 이름)
-        _name_edit_style = ('color: #111111; background: white; '
-                            'border: 1px solid #d0d0d0; border-radius: 4px; padding: 3px 6px;')
+        _name_edit_style = (f'color: {theme.TEXT}; background: {theme.FIELD}; '
+                            f'border: 1px solid {theme.BORDER}; border-radius: 4px; padding: 3px 6px;')
         name_row = QHBoxLayout()
         name_row.setSpacing(8)
         event_lbl = QLabel('이벤트명:')
-        event_lbl.setStyleSheet('border: none; color: #111111;')
+        event_lbl.setStyleSheet(f'border: none; color: {theme.TEXT};')
         self.event_name_edit = QLineEdit()
         self.event_name_edit.setPlaceholderText('이벤트명을 입력하세요')
         self.event_name_edit.setStyleSheet(_name_edit_style)
         project_lbl = QLabel('프로젝트명:')
-        project_lbl.setStyleSheet('border: none; color: #111111;')
+        project_lbl.setStyleSheet(f'border: none; color: {theme.TEXT};')
         self.project_name_edit = QLineEdit(datetime.now().strftime('%Y.%m.%d'))
         self.project_name_edit.setStyleSheet(_name_edit_style)
         name_row.addWidget(event_lbl)
@@ -700,14 +701,14 @@ class MainWindow(QMainWindow):
 
         btn_row = QHBoxLayout()
         btn_row.setSpacing(10)
-        self.export_btn = self._action_btn('FCPXML 내보내기', '#28a745', '#218838')
+        self.export_btn = self._action_btn('FCPXML 내보내기', theme.SUCCESS, theme.SUCCESS_DIM)
         self.export_btn.setEnabled(False)
         self.export_btn.clicked.connect(self._export)
-        self.export_srt_btn = self._action_btn('SRT 내보내기', '#17a2b8', '#138496')
+        self.export_srt_btn = self._action_btn('SRT 내보내기', theme.ACCENT, theme.ACCENT_DIM)
         self.export_srt_btn.setEnabled(False)
         self.export_srt_btn.setToolTip('Whisper 자막을 SRT 파일로 저장')
         self.export_srt_btn.clicked.connect(self._export_srt)
-        self.copy_subs_btn = self._action_btn('📋 자막 복사', '#7048e8', '#5f3dc4')
+        self.copy_subs_btn = self._action_btn('📋 자막 복사', theme.AI_ACCENT, theme.AI_ACCENT_DIM)
         self.copy_subs_btn.setEnabled(False)
         self.copy_subs_btn.setToolTip('자막 전체를 클립보드로 복사 — claude.ai에 붙여넣어 제목·썸네일 추천을 받아보세요')
         self.copy_subs_btn.clicked.connect(self._copy_subtitle_text)
@@ -719,15 +720,15 @@ class MainWindow(QMainWindow):
         # AI 섹션
         self.ai_toggle_btn = QPushButton('🤖  AI 제목 / 썸네일 추천  ▸')
         self.ai_toggle_btn.setCheckable(True)
-        self.ai_toggle_btn.setStyleSheet('''
-            QPushButton {
-                background: #f0f0f0; color: #333;
-                border: 1px solid #ccc; border-radius: 8px;
+        self.ai_toggle_btn.setStyleSheet(f'''
+            QPushButton {{
+                background: {theme.FIELD}; color: {theme.TEXT_STRONG};
+                border: 1px solid {theme.BORDER}; border-radius: 8px;
                 font-size: 13px; font-weight: bold;
                 padding: 8px; text-align: left;
-            }
-            QPushButton:checked { background: #e8f0fe; border-color: #0066cc; color: #0066cc; }
-            QPushButton:hover { background: #e8e8e8; }
+            }}
+            QPushButton:checked {{ background: {theme.ACCENT_TINT}; border-color: {theme.ACCENT}; color: {theme.ACCENT}; }}
+            QPushButton:hover {{ background: {theme.BORDER}; }}
         ''')
         self.ai_toggle_btn.toggled.connect(self._toggle_ai_section)
         root.addWidget(self.ai_toggle_btn)
@@ -740,7 +741,7 @@ class MainWindow(QMainWindow):
 
         # 처음으로 (새 작업)
         nav = QHBoxLayout()
-        back_btn = self._action_btn('←  처음으로 (새 작업)', '#6b7785', '#586471')
+        back_btn = self._action_btn('←  처음으로 (새 작업)', theme.TEXT_SUB, theme.TEXT_SUB)
         back_btn.clicked.connect(lambda: self.stack.setCurrentIndex(0))
         nav.addWidget(back_btn)
         nav.addStretch()
@@ -758,7 +759,7 @@ class MainWindow(QMainWindow):
 
         hint = QLabel('타임라인을 클릭하면 해당 시점 앞뒤 5초를 미리볼 수 있어요  '
                       '|  초록: 유지  /  빨강: 제거  /  파란 점선: 컷 포인트')
-        hint.setStyleSheet('color: #444444; font-size: 11px; border: none;')
+        hint.setStyleSheet(f'color: {theme.TEXT_SUB}; font-size: 11px; border: none;')
         hint.setWordWrap(True)
         layout.addWidget(hint)
 
@@ -775,7 +776,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(scroll)
 
         self.preview_status = QLabel('— 클릭해서 미리보기')
-        self.preview_status.setStyleSheet('color: #333333; font-size: 12px; border: none;')
+        self.preview_status.setStyleSheet(f'color: {theme.TEXT_STRONG}; font-size: 12px; border: none;')
         layout.addWidget(self.preview_status)
 
         return frame
@@ -796,7 +797,7 @@ class MainWindow(QMainWindow):
         api_row.setSpacing(8)
 
         provider_lbl = QLabel('AI:')
-        provider_lbl.setStyleSheet('border: none; color: #111111; font-weight: bold;')
+        provider_lbl.setStyleSheet(f'border: none; color: {theme.TEXT}; font-weight: bold;')
         provider_lbl.setFixedWidth(22)
         self.provider_combo = QComboBox()
         self.provider_combo.addItems(['Gemini', 'Claude', 'ChatGPT'])
@@ -804,16 +805,16 @@ class MainWindow(QMainWindow):
         self.provider_combo.currentTextChanged.connect(self._on_provider_changed)
 
         key_lbl = QLabel('API 키:')
-        key_lbl.setStyleSheet('border: none; color: #111111;')
+        key_lbl.setStyleSheet(f'border: none; color: {theme.TEXT};')
         self.api_key_input = QLineEdit()
         self.api_key_input.setEchoMode(QLineEdit.EchoMode.Password)
         self.api_key_input.setPlaceholderText('AIza... / sk-ant-... / sk-...')
-        self.api_key_input.setStyleSheet('color: #111111; background: white; border: 1px solid #d0d0d0; border-radius: 4px; padding: 3px 6px;')
+        self.api_key_input.setStyleSheet(f'color: {theme.TEXT}; background: {theme.FIELD}; border: 1px solid {theme.BORDER}; border-radius: 4px; padding: 3px 6px;')
         self.api_key_input.setText(load_api_key('Gemini'))
 
         save_key_btn = QPushButton('저장')
         save_key_btn.setFixedWidth(50)
-        save_key_btn.setStyleSheet('border: 1px solid #ccc; border-radius: 4px; padding: 3px;')
+        save_key_btn.setStyleSheet(f'border: 1px solid {theme.BORDER}; border-radius: 4px; padding: 3px;')
         save_key_btn.clicked.connect(self._save_api_key)
 
         api_row.addWidget(provider_lbl)
@@ -827,17 +828,17 @@ class MainWindow(QMainWindow):
         run_row = QHBoxLayout()
         self.ai_run_btn = QPushButton('AI 추천 받기')
         self.ai_run_btn.setFixedHeight(36)
-        self.ai_run_btn.setStyleSheet('''
-            QPushButton {
-                background: #6f42c1; color: white;
+        self.ai_run_btn.setStyleSheet(f'''
+            QPushButton {{
+                background: {theme.AI_ACCENT}; color: {theme.ACCENT_TEXT};
                 border-radius: 7px; font-size: 13px; font-weight: bold;
-            }
-            QPushButton:hover { background: #5a32a3; }
-            QPushButton:disabled { background: #ccc; color: #888; }
+            }}
+            QPushButton:hover {{ background: {theme.AI_ACCENT_DIM}; }}
+            QPushButton:disabled {{ background: {theme.FIELD}; color: {theme.TEXT_DIM}; }}
         ''')
         self.ai_run_btn.clicked.connect(self._run_ai)
         self.ai_status_lbl = QLabel('자막 생성 완료 후 사용 가능')
-        self.ai_status_lbl.setStyleSheet('color: #888; font-size: 12px; border: none;')
+        self.ai_status_lbl.setStyleSheet(f'color: {theme.TEXT_DIM}; font-size: 12px; border: none;')
         run_row.addWidget(self.ai_run_btn)
         run_row.addWidget(self.ai_status_lbl)
         run_row.addStretch()
@@ -855,10 +856,10 @@ class MainWindow(QMainWindow):
         # 제목 섹션
         title_header = QHBoxLayout()
         t_lbl = QLabel('📝  유튜브 제목 추천')
-        t_lbl.setStyleSheet('font-weight: bold; font-size: 13px; border: none; color: #111111;')
+        t_lbl.setStyleSheet(f'font-weight: bold; font-size: 13px; border: none; color: {theme.TEXT};')
         copy_titles_btn = QPushButton('전체 복사')
         copy_titles_btn.setFixedWidth(70)
-        copy_titles_btn.setStyleSheet('border: 1px solid #ccc; border-radius: 4px; padding: 3px; font-size: 11px;')
+        copy_titles_btn.setStyleSheet(f'border: 1px solid {theme.BORDER}; border-radius: 4px; padding: 3px; font-size: 11px;')
         copy_titles_btn.clicked.connect(lambda: self._copy_section('titles'))
         title_header.addWidget(t_lbl)
         title_header.addStretch()
@@ -867,13 +868,13 @@ class MainWindow(QMainWindow):
 
         self.title_list = QListWidget()
         self.title_list.setMaximumHeight(140)
-        self.title_list.setStyleSheet('''
-            QListWidget {
-                border: 1px solid #ddd; border-radius: 6px;
-                background: white; font-size: 13px;
-            }
-            QListWidget::item { padding: 5px 8px; }
-            QListWidget::item:selected { background: #e8f0fe; color: #333; }
+        self.title_list.setStyleSheet(f'''
+            QListWidget {{
+                border: 1px solid {theme.BORDER}; border-radius: 6px;
+                background: {theme.PANEL_DEEP}; font-size: 13px;
+            }}
+            QListWidget::item {{ padding: 5px 8px; }}
+            QListWidget::item:selected {{ background: {theme.ACCENT_TINT}; color: {theme.TEXT_STRONG}; }}
         ''')
         self.title_list.itemClicked.connect(
             lambda item: QApplication.clipboard().setText(item.text())
@@ -884,10 +885,10 @@ class MainWindow(QMainWindow):
         # 썸네일 섹션
         thumb_header = QHBoxLayout()
         th_lbl = QLabel('🖼  썸네일 문구 추천')
-        th_lbl.setStyleSheet('font-weight: bold; font-size: 13px; border: none; color: #111111;')
+        th_lbl.setStyleSheet(f'font-weight: bold; font-size: 13px; border: none; color: {theme.TEXT};')
         copy_thumbs_btn = QPushButton('전체 복사')
         copy_thumbs_btn.setFixedWidth(70)
-        copy_thumbs_btn.setStyleSheet('border: 1px solid #ccc; border-radius: 4px; padding: 3px; font-size: 11px;')
+        copy_thumbs_btn.setStyleSheet(f'border: 1px solid {theme.BORDER}; border-radius: 4px; padding: 3px; font-size: 11px;')
         copy_thumbs_btn.clicked.connect(lambda: self._copy_section('thumbs'))
         thumb_header.addWidget(th_lbl)
         thumb_header.addStretch()
@@ -895,7 +896,7 @@ class MainWindow(QMainWindow):
         res_layout.addLayout(thumb_header)
 
         self.thumb_widget = QWidget()
-        self.thumb_widget.setStyleSheet('border: 1px solid #ddd; border-radius: 6px; background: white;')
+        self.thumb_widget.setStyleSheet(f'border: 1px solid {theme.BORDER}; border-radius: 6px; background: {theme.PANEL_DEEP};')
         self.thumb_layout = QVBoxLayout(self.thumb_widget)
         self.thumb_layout.setContentsMargins(8, 6, 8, 6)
         self.thumb_layout.setSpacing(4)
@@ -908,23 +909,24 @@ class MainWindow(QMainWindow):
 
     def _bold_label(self, text: str) -> QLabel:
         lbl = QLabel(text)
-        lbl.setStyleSheet('font-weight: bold; font-size: 13px; color: #111111;')
+        lbl.setStyleSheet(f'font-weight: bold; font-size: 13px; color: {theme.TEXT};')
         return lbl
 
-    def _lbl(self, text: str, color: str = '#111111') -> QLabel:
+    def _lbl(self, text: str, color: str = '') -> QLabel:
         l = QLabel(text)
-        l.setStyleSheet(f'color: {color}; border: none;')
+        c = color if color else theme.TEXT
+        l.setStyleSheet(f'color: {c}; border: none;')
         return l
 
     def _make_box(self) -> QFrame:
         box = QFrame()
-        box.setStyleSheet('QFrame { border: 1px solid #d0d0d0; border-radius: 8px; background: #fafafa; }')
+        box.setStyleSheet(f'QFrame {{ border: 1px solid {theme.BORDER}; border-radius: 8px; background: {theme.PANEL}; }}')
         return box
 
     def _divider(self) -> QFrame:
         line = QFrame()
         line.setFrameShape(QFrame.Shape.HLine)
-        line.setStyleSheet('color: #d0d0d0; border: none; background: #d0d0d0; max-height: 1px;')
+        line.setStyleSheet(f'color: {theme.BORDER}; border: none; background: {theme.BORDER}; max-height: 1px;')
         return line
 
     def _slider_row(self, label, min_v, max_v, default,
@@ -933,33 +935,33 @@ class MainWindow(QMainWindow):
         row = QHBoxLayout()
         lbl = QLabel(label)
         lbl.setFixedWidth(72)
-        lbl.setStyleSheet('border: none; color: #111111;')
+        lbl.setStyleSheet(f'border: none; color: {theme.TEXT};')
 
         slider = QSlider(Qt.Orientation.Horizontal)
-        slider.setStyleSheet('''
-            QSlider { border: none; }
-            QSlider::groove:horizontal {
-                height: 6px; background: #e0e0e0; border-radius: 3px;
-            }
-            QSlider::sub-page:horizontal {
+        slider.setStyleSheet(f'''
+            QSlider {{ border: none; }}
+            QSlider::groove:horizontal {{
+                height: 6px; background: {theme.BORDER}; border-radius: 3px;
+            }}
+            QSlider::sub-page:horizontal {{
                 background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
-                    stop:0 #0055cc, stop:1 #0099ff);
+                    stop:0 {theme.ACCENT_DIM}, stop:1 {theme.ACCENT_HOVER});
                 border-radius: 3px;
-            }
-            QSlider::add-page:horizontal {
-                background: #e0e0e0; border-radius: 3px;
-            }
-            QSlider::handle:horizontal {
-                background: white; border: 2px solid #0066cc;
+            }}
+            QSlider::add-page:horizontal {{
+                background: {theme.BORDER}; border-radius: 3px;
+            }}
+            QSlider::handle:horizontal {{
+                background: {theme.PANEL_DEEP}; border: 2px solid {theme.ACCENT};
                 width: 16px; height: 16px;
                 margin: -5px 0; border-radius: 9px;
-            }
-            QSlider::handle:horizontal:hover { background: #e8f0fe; }
-            QSlider:disabled::groove:horizontal { background: #ececec; }
-            QSlider:disabled::sub-page:horizontal { background: #c0c0c0; }
-            QSlider:disabled::handle:horizontal {
-                background: #e8e8e8; border-color: #b0b0b0;
-            }
+            }}
+            QSlider::handle:horizontal:hover {{ background: {theme.ACCENT_TINT}; }}
+            QSlider:disabled::groove:horizontal {{ background: {theme.FIELD}; }}
+            QSlider:disabled::sub-page:horizontal {{ background: {theme.TEXT_DIM}; }}
+            QSlider:disabled::handle:horizontal {{
+                background: {theme.FIELD}; border-color: {theme.BORDER};
+            }}
         ''')
         slider.setRange(min_v, max_v)
         slider.setValue(default)
@@ -967,18 +969,18 @@ class MainWindow(QMainWindow):
         val_input = QLineEdit(display_fn(default))
         val_input.setFixedWidth(52)
         val_input.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        val_input.setStyleSheet('''
-            QLineEdit {
-                border: 1px solid #c8c8c8; border-radius: 5px;
-                background: white; color: #111111;
+        val_input.setStyleSheet(f'''
+            QLineEdit {{
+                border: 1px solid {theme.BORDER}; border-radius: 5px;
+                background: {theme.FIELD}; color: {theme.TEXT};
                 font-weight: bold; font-size: 13px; padding: 2px 4px;
-            }
-            QLineEdit:focus { border-color: #0066cc; }
-            QLineEdit:disabled { background: #f2f2f2; color: #aaaaaa; border-color: #e0e0e0; }
+            }}
+            QLineEdit:focus {{ border-color: {theme.ACCENT}; }}
+            QLineEdit:disabled {{ background: {theme.PANEL}; color: {theme.TEXT_DIM}; border-color: {theme.BORDER}; }}
         ''')
 
         unit_lbl = QLabel(unit)
-        unit_lbl.setStyleSheet('border: none; color: #555555; font-size: 12px;')
+        unit_lbl.setStyleSheet(f'border: none; color: {theme.TEXT_SUB}; font-size: 12px;')
         unit_lbl.setFixedWidth(22)
 
         slider.valueChanged.connect(lambda v: val_input.setText(display_fn(v)))
@@ -1010,12 +1012,12 @@ class MainWindow(QMainWindow):
         btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         btn.setStyleSheet(f'''
             QPushButton {{
-                background: {color}; color: white;
+                background: {color}; color: {theme.ACCENT_TEXT};
                 border-radius: 8px; font-size: 14px; font-weight: bold;
                 padding: 0 8px;
             }}
             QPushButton:hover {{ background: {hover}; }}
-            QPushButton:disabled {{ background: #ccc; color: #888; }}
+            QPushButton:disabled {{ background: {theme.FIELD}; color: {theme.TEXT_DIM}; }}
         ''')
         return btn
 
@@ -1376,10 +1378,10 @@ class MainWindow(QMainWindow):
         for text in rec.thumbnail_texts:
             row = QHBoxLayout()
             lbl = QLabel(text)
-            lbl.setStyleSheet('border: none; font-size: 13px; color: #111111;')
+            lbl.setStyleSheet(f'border: none; font-size: 13px; color: {theme.TEXT};')
             copy_btn = QPushButton('📋')
             copy_btn.setFixedSize(28, 28)
-            copy_btn.setStyleSheet('border: 1px solid #ddd; border-radius: 4px; background: #f5f5f5;')
+            copy_btn.setStyleSheet(f'border: 1px solid {theme.BORDER}; border-radius: 4px; background: {theme.FIELD};')
             copy_btn.setToolTip('복사')
             copy_btn.clicked.connect(lambda _, t=text: QApplication.clipboard().setText(t))
             row.addWidget(lbl)
