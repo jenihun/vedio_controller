@@ -29,8 +29,12 @@ CutFlow/
 │   ├── srt_writer.py         # 자막 타임라인 재계산 → SRT 파일
 │   └── ai_advisor.py         # AI 제목/썸네일 추천 (Gemini/Claude/ChatGPT)
 ├── ui/
+│   ├── theme.py              # 다크 테마 색 상수 + 전역 QSS (모든 UI 색의 단일 소스, 하드코딩 금지)
 │   ├── main_window.py        # PyQt6 3단계 GUI, AnalysisWorker(QThread)
-│   └── timeline_widget.py    # 타임라인 시각화(컷/자막 마커/강조/ffplay 미리보기)
+│   ├── timeline_widget.py    # 타임라인 시각화(컷/자막 마커/강조/ffplay 미리보기)
+│   └── help_dialog.py        # 인앱 도움말(❓) 다이얼로그
+├── scripts/
+│   └── build_app.py          # 런처 .app 빌더 (dist/CutFlow.app, arch -arm64 강제)
 └── docs/
     ├── FEATURES.md           # 기능 명세
     ├── CHANGELOG.md          # 버전 이력
