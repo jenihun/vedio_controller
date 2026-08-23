@@ -6,6 +6,8 @@ from PyQt6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QTextBrowser, QPushButton,
 )
 
+from ui import theme
+
 
 _HELP_HTML = """
 <h2>CutFlow 사용법</h2>
@@ -59,7 +61,10 @@ class HelpDialog(QDialog):
         browser = QTextBrowser()
         browser.setOpenExternalLinks(True)
         browser.setHtml(_HELP_HTML)
-        browser.setStyleSheet('color: #111111; background: white;')
+        browser.setStyleSheet(
+            f'color: {theme.TEXT}; background: {theme.PANEL_DEEP}; '
+            f'border: 1px solid {theme.BORDER}; border-radius: 8px; padding: 8px;'
+        )
         layout.addWidget(browser)
 
         btn_row = QHBoxLayout()
