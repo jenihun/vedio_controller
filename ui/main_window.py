@@ -360,7 +360,7 @@ class MainWindow(QMainWindow):
             h.addWidget(lbl)
             if i < 2:
                 arrow = QLabel('→')
-                arrow.setStyleSheet(f'color:{theme.BORDER}; border:none;')
+                arrow.setStyleSheet(f'color:{theme.TEXT_DIM}; border:none;')
                 h.addWidget(arrow)
         h.addStretch()
 
@@ -649,7 +649,8 @@ class MainWindow(QMainWindow):
 
         # 화면 이동
         nav = QHBoxLayout()
-        self.back_to_settings_btn = self._action_btn('←  설정', theme.TEXT_SUB, theme.TEXT_SUB)
+        self.back_to_settings_btn = self._action_btn('←  설정', theme.FIELD, theme.BORDER,
+                                                     text_color=theme.TEXT_SUB)
         self.back_to_settings_btn.clicked.connect(lambda: self.stack.setCurrentIndex(0))
         self.goto_results_btn = self._action_btn('결과 보기  →', theme.SUCCESS, theme.SUCCESS_DIM)
         self.goto_results_btn.setEnabled(False)
@@ -708,7 +709,8 @@ class MainWindow(QMainWindow):
         self.export_srt_btn.setEnabled(False)
         self.export_srt_btn.setToolTip('Whisper 자막을 SRT 파일로 저장')
         self.export_srt_btn.clicked.connect(self._export_srt)
-        self.copy_subs_btn = self._action_btn('📋 자막 복사', theme.AI_ACCENT, theme.AI_ACCENT_DIM)
+        self.copy_subs_btn = self._action_btn('📋 자막 복사', theme.AI_ACCENT, theme.AI_ACCENT_DIM,
+                                              text_color=theme.AI_ACCENT_TEXT)
         self.copy_subs_btn.setEnabled(False)
         self.copy_subs_btn.setToolTip('자막 전체를 클립보드로 복사 — claude.ai에 붙여넣어 제목·썸네일 추천을 받아보세요')
         self.copy_subs_btn.clicked.connect(self._copy_subtitle_text)
@@ -741,7 +743,8 @@ class MainWindow(QMainWindow):
 
         # 처음으로 (새 작업)
         nav = QHBoxLayout()
-        back_btn = self._action_btn('←  처음으로 (새 작업)', theme.TEXT_SUB, theme.TEXT_SUB)
+        back_btn = self._action_btn('←  처음으로 (새 작업)', theme.FIELD, theme.BORDER,
+                                   text_color=theme.TEXT_SUB)
         back_btn.clicked.connect(lambda: self.stack.setCurrentIndex(0))
         nav.addWidget(back_btn)
         nav.addStretch()
@@ -830,7 +833,7 @@ class MainWindow(QMainWindow):
         self.ai_run_btn.setFixedHeight(36)
         self.ai_run_btn.setStyleSheet(f'''
             QPushButton {{
-                background: {theme.AI_ACCENT}; color: {theme.ACCENT_TEXT};
+                background: {theme.AI_ACCENT}; color: {theme.AI_ACCENT_TEXT};
                 border-radius: 7px; font-size: 13px; font-weight: bold;
             }}
             QPushButton:hover {{ background: {theme.AI_ACCENT_DIM}; }}
@@ -1004,15 +1007,17 @@ class MainWindow(QMainWindow):
         row.addWidget(unit_lbl)
         return row
 
-    def _action_btn(self, text: str, color: str, hover: str) -> QPushButton:
+    def _action_btn(self, text: str, color: str, hover: str,
+                    text_color: Optional[str] = None) -> QPushButton:
         btn = QPushButton(text)
         btn.setFixedHeight(42)
         btn.setMinimumWidth(150)
         # 텍스트 길이와 무관하게 같은 행 안에서 균일한 너비로 확장
         btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        _text_color = text_color if text_color is not None else theme.ACCENT_TEXT
         btn.setStyleSheet(f'''
             QPushButton {{
-                background: {color}; color: {theme.ACCENT_TEXT};
+                background: {color}; color: {_text_color};
                 border-radius: 8px; font-size: 14px; font-weight: bold;
                 padding: 0 8px;
             }}
