@@ -62,10 +62,13 @@ GLOBAL_QSS = f"""
     QToolTip         {{ color: {TEXT_STRONG}; background: {FIELD}; border: 1px solid {BORDER}; }}
     QScrollBar:vertical         {{ background: {BG}; width: 8px; }}
     QScrollBar::handle:vertical {{ background: {BORDER}; border-radius: 4px; }}
+    QScrollBar:horizontal         {{ background: {BG}; height: 8px; }}
+    QScrollBar::handle:horizontal {{ background: {BORDER}; border-radius: 4px; }}
     QScrollArea      {{ border: none; }}
     QDialog          {{ background: {BG}; }}
     QMessageBox      {{ background: {PANEL}; }}
     QPushButton      {{ color: {TEXT}; background: {FIELD};
                         border: 1px solid {BORDER}; border-radius: 6px; padding: 4px 10px; }}
     QPushButton:hover {{ background: {BORDER}; }}
+    QPushButton:pressed {{ background: {PANEL}; }}
 """

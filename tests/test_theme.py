@@ -36,3 +36,12 @@ def test_global_qss_uses_dark_bg():
     # 라이트 테마 잔재가 없어야 함
     assert '#111111' not in theme.GLOBAL_QSS
     assert 'background: white' not in theme.GLOBAL_QSS
+
+
+def test_accent_tint_is_rgba():
+    assert theme.ACCENT_TINT.startswith('rgba(')
+    assert '45, 212, 191' in theme.ACCENT_TINT  # ACCENT #2DD4BF 의 RGB
+
+
+def test_global_qss_brace_balance():
+    assert theme.GLOBAL_QSS.count('{') == theme.GLOBAL_QSS.count('}')
