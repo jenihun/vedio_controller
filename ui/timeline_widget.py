@@ -8,6 +8,7 @@ from PyQt6.QtCore import Qt, pyqtSignal, QRect, QPoint
 from PyQt6.QtGui import QPainter, QPen, QColor, QFont, QBrush
 
 from core.silence_detector import ClipResult
+from ui import theme
 
 _FFPLAY = shutil.which('ffplay') or '/opt/homebrew/bin/ffplay'
 
@@ -78,7 +79,7 @@ class TimelineWidget(QWidget):
     def paintEvent(self, event):
         if not self._results:
             p = QPainter(self)
-            p.setPen(QColor('#aaa'))
+            p.setPen(QColor(theme.TEXT_DIM))
             p.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter,
                        '분석을 완료하면 타임라인이 표시됩니다')
             p.end()
@@ -102,25 +103,25 @@ class TimelineWidget(QWidget):
             if len(name) > 22:
                 name = name[:20] + '…'
             p.setFont(label_font)
-            p.setPen(QColor('#333'))
+            p.setPen(QColor(theme.TEXT_STRONG))
             p.drawText(QRect(0, row_y, _LABEL_W - 6, _ROW_H),
                        Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignRight, name)
 
             # ── 배경 (제거 구간 = 연한 빨강)
-            p.fillRect(rect, QColor('#ffd6d6'))
+            p.fillRect(rect, QColor(theme.REMOVE))
 
             # ── 유지 구간 (초록)
             for seg in result.segments:
                 sx = rect.x() + int(seg.start / dur * rect.width())
                 sw = max(2, int(seg.duration / dur * rect.width()))
-                p.fillRect(sx, rect.y(), sw, rect.height(), QColor('#43a047'))
+                p.fillRect(sx, rect.y(), sw, rect.height(), QColor(theme.KEEP))
 
             # ── 테두리
-            p.setPen(QPen(QColor('#bbb'), 1))
+            p.setPen(QPen(QColor(theme.BORDER), 1))
             p.drawRect(rect)
 
             # ── 컷 포인트 마커 (파란 점선)
-            cut_pen = QPen(QColor('#1565c0'), 1, Qt.PenStyle.DashLine)
+            cut_pen = QPen(QColor(theme.ACCENT), 1, Qt.PenStyle.DashLine)
             p.setPen(cut_pen)
             for seg in result.segments:
                 for t in [seg.start, seg.end]:
@@ -135,7 +136,7 @@ class TimelineWidget(QWidget):
                 for sub in result.subtitles:
                     sx = rect.x() + int(sub.start / dur * rect.width())
                     sw = max(2, int((sub.end - sub.start) / dur * rect.width()))
-                    p.fillRect(sx, sub_y, sw, _SUB_H, QColor('#ffb300'))
+                    p.fillRect(sx, sub_y, sw, _SUB_H, QColor(theme.SUB_LANE))
 
             # ── 선택된 자막 강조 (막대 + 레인에 주황 박스)
             if self._highlight and self._highlight[0] == result.info.path:
@@ -143,8 +144,8 @@ class TimelineWidget(QWidget):
                 hx = rect.x() + int(hs / dur * rect.width())
                 hw = max(3, int((he - hs) / dur * rect.width()))
                 p.setPen(Qt.PenStyle.NoPen)
-                p.fillRect(hx, sub_y, hw, _SUB_H, QColor('#ff6d00'))
-                p.setPen(QPen(QColor('#ff6d00'), 2))
+                p.fillRect(hx, sub_y, hw, _SUB_H, QColor(theme.HIGHLIGHT))
+                p.setPen(QPen(QColor(theme.HIGHLIGHT), 2))
                 p.setBrush(QBrush(QColor(255, 109, 0, 45)))
                 p.drawRect(hx, rect.y(), hw, rect.height())
                 p.setBrush(Qt.BrushStyle.NoBrush)
@@ -152,12 +153,12 @@ class TimelineWidget(QWidget):
             # ── 호버 인디케이터 (주황 실선)
             if self._hover_row == i and self._hover_t >= 0:
                 hx = rect.x() + int(self._hover_t / dur * rect.width())
-                p.setPen(QPen(QColor('#e65100'), 2))
+                p.setPen(QPen(QColor(theme.HIGHLIGHT), 2))
                 p.drawLine(hx, row_y, hx, row_y + _ROW_H)
 
                 # 시간 레이블
                 p.setFont(time_font)
-                p.setPen(QColor('#e65100'))
+                p.setPen(QColor(theme.HIGHLIGHT))
                 ts = f'{self._hover_t:.1f}s'
                 tx = hx + 4 if hx + 36 < rect.right() else hx - 34
                 p.drawText(tx, row_y + 13, ts)
