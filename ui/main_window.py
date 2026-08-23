@@ -621,7 +621,7 @@ class MainWindow(QMainWindow):
         root.addLayout(progress_row)
 
         # 작업 중 타임라인 (컷 + 자막이 채워지는 모습)
-        root.addWidget(self._bold_label('타임라인  —  초록: 유지 / 빨강: 제거 / 노랑: 자막'))
+        root.addWidget(self._bold_label('타임라인  —  민트: 유지 / 빨강: 제거 / 노랑: 자막'))
         tl_scroll = QScrollArea()
         tl_scroll.setWidgetResizable(True)
         tl_scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -702,15 +702,36 @@ class MainWindow(QMainWindow):
 
         btn_row = QHBoxLayout()
         btn_row.setSpacing(10)
-        self.export_btn = self._action_btn('FCPXML 내보내기', theme.SUCCESS, theme.SUCCESS_DIM)
+        self.export_btn = self._action_btn('FCPXML 내보내기', theme.ACCENT, theme.ACCENT_HOVER,
+                                          text_color=theme.ACCENT_TEXT)
         self.export_btn.setEnabled(False)
         self.export_btn.clicked.connect(self._export)
         self.export_srt_btn = self._action_btn('SRT 내보내기', theme.ACCENT, theme.ACCENT_DIM)
+        self.export_srt_btn.setStyleSheet(f'''
+            QPushButton {{
+                background: transparent; color: {theme.ACCENT};
+                border: 1px solid {theme.ACCENT}; border-radius: 8px;
+                font-size: 14px; font-weight: bold; padding: 0 8px;
+            }}
+            QPushButton:hover {{ background: {theme.ACCENT_TINT}; }}
+            QPushButton:disabled {{ background: transparent; color: {theme.TEXT_DIM};
+                                   border-color: {theme.FIELD}; }}
+        ''')
         self.export_srt_btn.setEnabled(False)
         self.export_srt_btn.setToolTip('Whisper 자막을 SRT 파일로 저장')
         self.export_srt_btn.clicked.connect(self._export_srt)
         self.copy_subs_btn = self._action_btn('📋 자막 복사', theme.AI_ACCENT, theme.AI_ACCENT_DIM,
                                               text_color=theme.AI_ACCENT_TEXT)
+        self.copy_subs_btn.setStyleSheet(f'''
+            QPushButton {{
+                background: transparent; color: {theme.AI_ACCENT};
+                border: 1px solid {theme.AI_ACCENT}; border-radius: 8px;
+                font-size: 14px; font-weight: bold; padding: 0 8px;
+            }}
+            QPushButton:hover {{ background: rgba(167, 139, 250, 0.15); }}
+            QPushButton:disabled {{ background: transparent; color: {theme.TEXT_DIM};
+                                   border-color: {theme.FIELD}; }}
+        ''')
         self.copy_subs_btn.setEnabled(False)
         self.copy_subs_btn.setToolTip('자막 전체를 클립보드로 복사 — claude.ai에 붙여넣어 제목·썸네일 추천을 받아보세요')
         self.copy_subs_btn.clicked.connect(self._copy_subtitle_text)
@@ -761,7 +782,7 @@ class MainWindow(QMainWindow):
         layout.setSpacing(8)
 
         hint = QLabel('타임라인을 클릭하면 해당 시점 앞뒤 5초를 미리볼 수 있어요  '
-                      '|  초록: 유지  /  빨강: 제거  /  파란 점선: 컷 포인트')
+                      '|  민트: 유지  /  빨강: 제거  /  민트 점선: 컷 포인트')
         hint.setStyleSheet(f'color: {theme.TEXT_SUB}; font-size: 11px; border: none;')
         hint.setWordWrap(True)
         layout.addWidget(hint)

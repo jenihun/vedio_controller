@@ -46,6 +46,10 @@ GLOBAL_QSS = f"""
     QWidget          {{ color: {TEXT}; background: {BG}; }}
     QLabel           {{ color: {TEXT}; background: transparent; }}
     QCheckBox        {{ color: {TEXT}; background: transparent; }}
+    QCheckBox::indicator {{ width: 14px; height: 14px; border: 1px solid {BORDER};
+                            border-radius: 3px; background: {FIELD}; }}
+    QCheckBox::indicator:checked {{ background: {ACCENT}; border-color: {ACCENT}; }}
+    QCheckBox::indicator:disabled {{ border-color: {FIELD}; background: {PANEL}; }}
     QRadioButton     {{ color: {TEXT}; background: transparent; }}
     QGroupBox        {{ color: {TEXT}; }}
     QComboBox        {{ color: {TEXT}; background: {FIELD};
