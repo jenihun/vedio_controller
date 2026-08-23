@@ -5,10 +5,32 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 
 from PyQt6.QtWidgets import QApplication
+from PyQt6.QtGui import QPalette, QColor
 from PyQt6.QtCore import Qt
+from ui import theme
 from core.silence_detector import VideoInfo, Segment, SubtitleEntry, ClipResult
 
 app = QApplication([])
+app.setApplicationName("CutFlow")
+
+# 다크 팔레트 — main.py와 동일하게 적용
+palette = app.palette()
+palette.setColor(QPalette.ColorRole.WindowText,   QColor(theme.TEXT))
+palette.setColor(QPalette.ColorRole.Text,          QColor(theme.TEXT))
+palette.setColor(QPalette.ColorRole.ButtonText,    QColor(theme.TEXT))
+palette.setColor(QPalette.ColorRole.BrightText,    QColor(theme.TEXT_STRONG))
+palette.setColor(QPalette.ColorRole.ToolTipText,   QColor(theme.TEXT_STRONG))
+palette.setColor(QPalette.ColorRole.Window,        QColor(theme.BG))
+palette.setColor(QPalette.ColorRole.Base,          QColor(theme.PANEL_DEEP))
+palette.setColor(QPalette.ColorRole.AlternateBase, QColor(theme.PANEL))
+palette.setColor(QPalette.ColorRole.Button,          QColor(theme.FIELD))
+palette.setColor(QPalette.ColorRole.Highlight,       QColor(theme.ACCENT))
+palette.setColor(QPalette.ColorRole.HighlightedText, QColor(theme.ACCENT_TEXT))
+palette.setColor(QPalette.ColorRole.PlaceholderText, QColor(theme.TEXT_DIM))
+palette.setColor(QPalette.ColorRole.ToolTipBase,     QColor(theme.FIELD))
+app.setPalette(palette)
+
+app.setStyleSheet(theme.GLOBAL_QSS)
 from ui.main_window import MainWindow
 
 OUT = os.path.join(os.path.dirname(__file__), 'images')

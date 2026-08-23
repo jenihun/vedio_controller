@@ -146,7 +146,9 @@ class TimelineWidget(QWidget):
                 p.setPen(Qt.PenStyle.NoPen)
                 p.fillRect(hx, sub_y, hw, _SUB_H, QColor(theme.HIGHLIGHT))
                 p.setPen(QPen(QColor(theme.HIGHLIGHT), 2))
-                p.setBrush(QBrush(QColor(255, 109, 0, 45)))
+                _hl_fill = QColor(theme.HIGHLIGHT)
+                _hl_fill.setAlpha(45)
+                p.setBrush(QBrush(_hl_fill))
                 p.drawRect(hx, rect.y(), hw, rect.height())
                 p.setBrush(Qt.BrushStyle.NoBrush)
 
